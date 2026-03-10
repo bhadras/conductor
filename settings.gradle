@@ -11,19 +11,13 @@
  *  specific language governing permissions and limitations under the License.
  */
 
-plugins {
-    id "com.gradle.enterprise" version "3.4.1"
-}
-
-gradleEnterprise {
-    buildScan {
-        termsOfServiceUrl = "https://gradle.com/terms-of-service"
-        termsOfServiceAgree = "yes"
-        publishAlways()
-
-        buildScanPublished { scan ->
-            file("buildscan.log") << "${new Date()} - ${scan.buildScanUri}\n"
-        }
+// Resolve plugins from Maven Central first, falling back to Gradle Plugin Portal.
+// The Plugin Portal content-delivery URL (plugins-artifacts.gradle.org) returns 403
+// for old plugin versions; Maven Central hosts most of them directly.
+pluginManagement {
+    repositories {
+        mavenCentral()
+        gradlePluginPortal()
     }
 }
 
